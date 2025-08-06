@@ -1,0 +1,289 @@
+{
+  "name": "mindcode-cursor",
+  "displayName": "MindCode - Intelligent Code Predictor",
+  "description": "AI-powered coding assistant that predicts and suggests your next code based on context and behavior patterns",
+  "version": "1.0.0",
+  "publisher": "mindcode",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mindcode/mindcode-cursor.git"
+  },
+  "engines": {
+    "vscode": "^1.60.0"
+  },
+  "categories": [
+    "Machine Learning",
+    "Snippets",
+    "Other"
+  ],
+  "keywords": [
+    "ai",
+    "code prediction",
+    "autocomplete",
+    "intelligent coding",
+    "behavior analysis"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "views": {
+      "mindcode-sidebar": [
+        {
+          "id": "mindcode.suggestions",
+          "name": "Code Suggestions",
+          "when": "mindcode.enabled",
+          "contextualTitle": "MindCode Suggestions"
+        },
+        {
+          "id": "mindcode.favorites", 
+          "name": "Favorites",
+          "when": "mindcode.enabled",
+          "contextualTitle": "Favorite Suggestions"
+        },
+        {
+          "id": "mindcode.patterns", 
+          "name": "Learned Patterns",
+          "when": "mindcode.enabled",
+          "contextualTitle": "MindCode Patterns"
+        },
+        {
+          "id": "mindcode.quality",
+          "name": "Code Quality",
+          "when": "mindcode.enabled",
+          "contextualTitle": "Quality Alerts"
+        }
+      ]
+    },
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "mindcode-sidebar",
+          "title": "🧠 MindCode",
+          "icon": "$(brain)"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "mindcode.predictNext",
+        "title": "🧠 Predict Next Code",
+        "category": "MindCode"
+      },
+      {
+        "command": "mindcode.showSuggestions",
+        "title": "💡 Show Code Suggestions",
+        "category": "MindCode"
+      },
+      {
+        "command": "mindcode.toggleAutoPredict",
+        "title": "🔄 Toggle Auto-Prediction",
+        "category": "MindCode"
+      },
+      {
+        "command": "mindcode.learnPattern",
+        "title": "📚 Learn from Current Pattern",
+        "category": "MindCode"
+      },
+      {
+        "command": "mindcode.clearHistory",
+        "title": "🗑️ Clear Learning History",
+        "category": "MindCode"
+      },
+      {
+        "command": "mindcode.startBackend",
+        "title": "🚀 Start Backend Server",
+        "category": "MindCode"
+      },
+      {
+        "command": "mindcode.checkBackend",
+        "title": "🔍 Check Backend Status",
+        "category": "MindCode"
+      },
+      {
+        "command": "mindcode.manageBackend",
+        "title": "🛠️ Manage Backend",
+        "category": "MindCode"
+      },
+      {
+        "command": "mindcode.testBackend",
+        "title": "🧪 Test Backend Connection",
+        "category": "MindCode"
+      },
+      {
+        "command": "mindcode.insertSuggestion",
+        "title": "✨ Insert Code",
+        "category": "MindCode"
+      },
+      {
+        "command": "mindcode.previewSuggestion", 
+        "title": "👀 Preview Code",
+        "category": "MindCode"
+      },
+      {
+        "command": "mindcode.refreshSuggestions",
+        "title": "🔄 Refresh Suggestions",
+        "category": "MindCode"
+      },
+      {
+        "command": "mindcode.refreshPatterns",
+        "title": "🔄 Refresh Patterns", 
+        "category": "MindCode"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "mindcode.predictNext",
+        "key": "ctrl+shift+m",
+        "mac": "cmd+shift+m",
+        "when": "editorTextFocus"
+      },
+      {
+        "command": "mindcode.showSuggestions",
+        "key": "ctrl+alt+m",
+        "mac": "cmd+alt+m",
+        "when": "editorTextFocus"
+      }
+    ],
+    "configuration": {
+      "title": "MindCode",
+      "properties": {
+        "mindcode.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable MindCode predictions"
+        },
+        "mindcode.autoPredict": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically predict code on typing pause"
+        },
+        "mindcode.typingPauseDelay": {
+          "type": "number",
+          "default": 2000,
+          "description": "Delay in milliseconds before triggering auto-prediction"
+        },
+        "mindcode.confidenceThreshold": {
+          "type": "number",
+          "default": 0.6,
+          "minimum": 0.1,
+          "maximum": 1.0,
+          "description": "Minimum confidence required to show suggestions"
+        },
+        "mindcode.maxSuggestions": {
+          "type": "number",
+          "default": 3,
+          "minimum": 1,
+          "maximum": 10,
+          "description": "Maximum number of code suggestions to show"
+        },
+        "mindcode.learningEnabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Learn from user coding patterns"
+        },
+        "mindcode.showInlineHints": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show inline code hints"
+        },
+        "mindcode.debugMode": {
+          "type": "boolean",
+          "default": false,
+          "description": "Enable debug logging"
+        },
+        "mindcode.backendUrl": {
+          "type": "string",
+          "default": "http://localhost:5000",
+          "description": "URL of the MindCode backend server"
+        },
+        "mindcode.useBackend": {
+          "type": "boolean",
+          "default": true,
+          "description": "Use MindCode backend for AI predictions"
+        },
+        "mindcode.showBackendErrors": {
+          "type": "boolean",
+          "default": false,
+          "description": "Show notifications when backend is unavailable"
+        },
+        "mindcode.backendTimeout": {
+          "type": "number",
+          "default": 5000,
+          "minimum": 1000,
+          "maximum": 30000,
+          "description": "Backend request timeout in milliseconds"
+        },
+        "mindcode.enableCodeAnalysis": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable automatic code analysis using backend"
+        },
+        "mindcode.useNotificationSuggestions": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show suggestions as clickable notifications instead of inline hints"
+        }
+      }
+    },
+    "menus": {
+      "editor/context": [
+        {
+          "command": "mindcode.predictNext",
+          "group": "1_modification@1",
+          "when": "editorTextFocus"
+        },
+        {
+          "command": "mindcode.showSuggestions",
+          "group": "1_modification@2",
+          "when": "editorTextFocus"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "mindcode.predictNext",
+          "when": "editorIsOpen"
+        },
+        {
+          "command": "mindcode.showSuggestions",
+          "when": "editorIsOpen"
+        },
+        {
+          "command": "mindcode.toggleAutoPredict"
+        },
+        {
+          "command": "mindcode.learnPattern",
+          "when": "editorIsOpen"
+        },
+        {
+          "command": "mindcode.clearHistory"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src --ext ts",
+    "test": "node ./out/test/runTest.js",
+    "package": "vsce package",
+    "publish": "vsce publish"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.60.0",
+    "@types/node": "16.x",
+    "@typescript-eslint/eslint-plugin": "^5.31.0",
+    "@typescript-eslint/parser": "^5.31.0",
+    "eslint": "^8.20.0",
+    "typescript": "^4.7.4",
+    "@vscode/test-electron": "^2.1.5",
+    "@vscode/vsce": "^2.15.0"
+  },
+  "dependencies": {
+    "axios": "^1.5.0",
+    "openai": "^4.0.0"
+  }
+} 
